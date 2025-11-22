@@ -89,6 +89,20 @@ export function Filter() {
     document.location.search = sp;
   }, []);
 
+  const handleNameChange = useCallback(
+    (e) => {
+      setName(e.target.value);
+    },
+    [setName]
+  );
+
+  const handleTypeChange = useCallback(
+    (e) => {
+      setType(e.target.value);
+    },
+    [setType]
+  );
+
   return (
     <FilterContainer>
       <FilterSelect
@@ -109,8 +123,16 @@ export function Filter() {
         options={speciesValues}
         placeholder="Species"
       />
-      <FilterInput value={name} onChange={setName} placeholder="Name" />
-      <FilterInput value={type} onChange={setType} placeholder="Type" />
+      <FilterInput
+        value={name}
+        onChange={handleNameChange}
+        placeholder="Name"
+      />
+      <FilterInput
+        value={type}
+        onChange={handleTypeChange}
+        placeholder="Type"
+      />
       <FilterButton onClick={handleSetQueryParams} variant="apply" />
       <FilterButton onClick={handleResetQueryParams} variant="reset" />
     </FilterContainer>

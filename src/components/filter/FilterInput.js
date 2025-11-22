@@ -1,13 +1,7 @@
 import styled from 'styled-components';
 
 export function FilterInput({ value, placeholder, onChange }) {
-  return (
-    <Input
-      value={value}
-      placeholder={placeholder}
-      onChange={(e) => onChange(e.target.value)}
-    />
-  );
+  return <Input value={value} placeholder={placeholder} onChange={onChange} />;
 }
 
 const Input = styled.input`

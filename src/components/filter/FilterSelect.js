@@ -6,10 +6,10 @@ export function FilterSelect({ options, placeholder, value, onChange }) {
       placeholder={placeholder}
       maxMenuHeight={175}
       isClearable
-      styles={FilterSelectStyles}
       options={options}
       value={value}
       onChange={onChange}
+      styles={FilterSelectStyles}
     />
   );
 }
@@ -43,29 +43,38 @@ const FilterSelectStyles = {
     color: '#000',
     height: '35px',
     cursor: 'pointer',
+    whiteSpace: 'nowrap',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
     fontWeight: state.isSelected ? 'bold' : 'normal'
   }),
   singleValue: (baseStyles) => ({
     ...baseStyles,
     color: '#f5f5f5'
   }),
-  dropdownIndicator: (baseStyles, state) => ({
-    ...baseStyles,
-    color: state.selectProps.menuIsOpen ? '#f5f5f5' : '#b2b2b2',
-    transform: state.selectProps.menuIsOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-    '&:hover': {
-      color: state.selectProps.menuIsOpen ? '#f5f5f5' : '#b2b2b2'
-    },
-    display: state.selectProps.value ? 'none' : 'flex',
-    alignItems: 'center'
-  }),
-  clearIndicator: (baseStyles) => ({
+  dropdownIndicator: (baseStyles, state) => {
+    const hasValue = Boolean(state.selectProps.value);
+    const isOpen = state.selectProps.menuIsOpen;
+
+    return {
+      ...baseStyles,
+      color: isOpen ? '#f5f5f5' : '#b2b2b2',
+      display: isOpen || !hasValue ? 'flex' : 'none',
+      transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+      '&:hover': {
+        color: isOpen ? '#f5f5f5' : '#b2b2b2'
+      },
+      alignItems: 'center'
+    };
+  },
+  clearIndicator: (baseStyles, state) => ({
     ...baseStyles,
     color: '#f5f5f5',
     '&:hover': {
       color: '#83bf46'
     },
-    cursor: 'pointer'
+    cursor: 'pointer',
+    display: state.selectProps.menuIsOpen ? 'none' : 'flex'
   }),
   indicatorSeparator: (baseStyles) => ({
     ...baseStyles,
