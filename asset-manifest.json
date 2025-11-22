@@ -1,0 +1,18 @@
+{
+  "files": {
+    "main.css": "/elfsight-rick-and-morty/static/css/main.869ee58a.css",
+    "main.js": "/elfsight-rick-and-morty/static/js/main.56e8c8ce.js",
+    "static/media/green-portal.png": "/elfsight-rick-and-morty/static/media/green-portal.a218ca229093de6f08d2.png",
+    "static/media/widget-logo.png": "/elfsight-rick-and-morty/static/media/widget-logo.42c8df0b92603ef2e2e2.png",
+    "static/media/male.svg": "/elfsight-rick-and-morty/static/media/male.42d01c2c5e1d7025a594642a761f1939.svg",
+    "index.html": "/elfsight-rick-and-morty/index.html",
+    "static/media/genderless.svg": "/elfsight-rick-and-morty/static/media/genderless.dec799ed2f3cfbb46522c185f9dbb030.svg",
+    "static/media/female.svg": "/elfsight-rick-and-morty/static/media/female.02f202d68bdd63c12690625cf6aec3fd.svg",
+    "main.869ee58a.css.map": "/elfsight-rick-and-morty/static/css/main.869ee58a.css.map",
+    "main.56e8c8ce.js.map": "/elfsight-rick-and-morty/static/js/main.56e8c8ce.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.869ee58a.css",
+    "static/js/main.56e8c8ce.js"
+  ]
+}
